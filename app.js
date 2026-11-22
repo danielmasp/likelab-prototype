@@ -137,7 +137,7 @@
     return '<span class="chip ' + (p.status === 'today' ? 'today' : 'prop') + '">' + (p.status === 'today' ? 'Instagram today' : esc(p.status)) + '</span>';
   }
   function screenLogin() {
-    var h = '<div class="login"><div class="login-card"><div class="logo">LikeLab</div><p>Choose an account to continue. No password needed in this prototype.</p>';
+    var h = '<div class="login"><div class="login-card"><div class="logo">Trustagram</div><p>Choose an account to continue. No password needed in this prototype.</p>';
     D.CAST_IDS.forEach(function (id) {
       var u = user(id);
       h += '<button class="acct" data-action="login" data-user="' + id + '" aria-label="Log in as ' + esc(u.handle) + '"><span class="ring">' + av(u, 'md') + '</span><span class="grow"><b>' + esc(u.handle) + '</b><small>' + esc(u.name) + '</small></span><span class="go">Log in</span></button>';
@@ -193,7 +193,7 @@
       b += '<details' + (active === 'custom' ? ' open' : '') + '><summary>Custom combination' + (active === 'custom' ? ' (active)' : '') + '</summary><div class="adv">' +
         '<label for="f-likes">Likes</label><select id="f-likes" data-action="setField" data-field="likesEnabled" data-post="' + s.postId + '"><option value="true"' + (set.likesEnabled ? ' selected' : '') + '>On</option><option value="false"' + (!set.likesEnabled ? ' selected' : '') + '>Off</option></select>' +
         '<label for="f-count">What others see as the count</label><select id="f-count" data-action="setField" data-field="countDisplay" data-post="' + s.postId + '">' +
-        [['exact', 'Exact number'], ['summary', 'General summary'], ['hidden', '"Liked by ... and others"'], ['private', 'Nothing ("Likes hidden by creator")']].map(function (o) { return '<option value="' + o[0] + '"' + (set.countDisplay === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' +
+        [['exact', 'Exact number'], ['hidden', '"Liked by ... and others"'], ['private', 'Nothing ("Likes hidden by creator")']].map(function (o) { return '<option value="' + o[0] + '"' + (set.countDisplay === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' +
         '<label for="f-list">Who can open the list of likers</label><select id="f-list" data-action="setField" data-field="listAccess" data-post="' + s.postId + '"><option value="everyone"' + (set.listAccess === 'everyone' ? ' selected' : '') + '>Everyone</option><option value="creator"' + (set.listAccess === 'creator' ? ' selected' : '') + '>Only me</option></select></div></details>';
     }
     b += '<div class="warn"><b>Others will see:</b> ' + esc(v.othersSee) + '.<br><span class="muted">' + (set.listAccess === 'creator' && s.rules === 'proposal' ? 'They cannot open the list.' : 'They can open the list of likers (except people using Personal Like Visibility).') + '</span></div>';
@@ -260,7 +260,7 @@
   function sidebar(r) {
     var me = user(state.viewerId);
     var items = [['feed', '#/feed', 'Home', 'home'], ['people', '#/people', 'People', 'people'], ['new', '#/new', 'Create', 'plus']];
-    var h = '<nav class="side" aria-label="Main"><div class="logo">Like<span>Lab</span></div>';
+    var h = '<nav class="side" aria-label="Main"><div class="logo">T<span>rustagram</span></div>';
     items.forEach(function (t) { h += '<button class="nav" data-action="nav" data-to="' + t[1] + '"' + (r.name === t[0] ? ' aria-current="page"' : '') + '>' + ic(t[3], 24) + '<span class="lbl">' + t[2] + '</span></button>'; });
     h += '<button class="nav" data-action="nav" data-to="#/u/' + me.id + '"' + (r.name === 'u' && r.id === me.id ? ' aria-current="page"' : '') + '>' + av(me, 'sm') + '<span class="lbl">Profile</span></button>';
     h += '<div class="spacer"></div>';

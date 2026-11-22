@@ -9,14 +9,14 @@
   'use strict';
 
   var PHOTOS = [
-    { file: 'photo-1.svg', alt: 'Sunset over a ridge' },
-    { file: 'photo-2.svg', alt: 'Bowl of pasta, stylised' },
-    { file: 'photo-3.svg', alt: 'Coffee cups on a table' },
-    { file: 'photo-4.svg', alt: 'Mountain trail' },
-    { file: 'photo-5.svg', alt: 'Geometric print' },
-    { file: 'photo-6.svg', alt: 'Sketchbook page' },
-    { file: 'photo-7.svg', alt: 'Outdoor gear flat lay' },
-    { file: 'photo-8.svg', alt: 'Rainy street' }
+    { file: 'photo-1.jpg', alt: 'Sunset over a mountain ridge' },
+    { file: 'photo-2.jpg', alt: 'Bowl of spaghetti with tomato sauce and basil' },
+    { file: 'photo-3.jpg', alt: 'Two latte-art coffees on a cafe table' },
+    { file: 'photo-4.jpg', alt: 'Hiking trail through pine forest' },
+    { file: 'photo-5.jpg', alt: 'Colourful geometric mural on a brick wall' },
+    { file: 'photo-6.jpg', alt: 'Pencil sketchbook with a plant and mug' },
+    { file: 'photo-7.jpg', alt: 'Backpack, bottle, trail mix and map on the ground' },
+    { file: 'photo-8.jpg', alt: 'Rainy street at dusk with warm shop lights' }
   ];
 
   var CAST = [
@@ -27,11 +27,9 @@
     { id: 'carol', handle: 'carol', name: 'Carol', color: '#18a58a', bio: 'Coffee, friends, photos.',
       following: ['alice', 'bob', 'dan'], followersLabel: '640', followingLabel: '402' },
     { id: 'dan', handle: 'dan', name: 'Dan', color: '#3b82f6', bio: 'Checks the feed a lot.',
-      following: ['bob', 'carol', 'maya', 'leo'], followersLabel: '95', followingLabel: '310' },
+      following: ['bob', 'carol', 'maya'], followersLabel: '95', followingLabel: '310' },
     { id: 'maya', handle: 'maya_makes', name: 'Maya', color: '#e11d74', bio: 'Small creator. Prints and sketches.',
-      following: ['bob', 'leo'], followersLabel: '310', followingLabel: '254' },
-    { id: 'leo', handle: 'leo_lens', name: 'Leo', color: '#0f766e', bio: 'Large creator. Brand partnerships.',
-      following: ['maya'], followersLabel: '48.2K', followingLabel: '120' }
+      following: ['bob'], followersLabel: '310', followingLabel: '254' }
   ];
 
   // Posts: [id, author, photoIndex, caption, location, tags, targetLikes, createdAt, settings, castLikes[[user, at]]]
@@ -43,13 +41,11 @@
     ['p_carol_1', 'carol', 2, 'Coffee with @alice at Riverside Café.', 'Riverside Café', ['alice'], 58, 1008, null,
       [['alice', 99980], ['bob', 99940], ['dan', 99900]]],
     ['p_alice_1', 'alice', 3, 'Trail notes.', null, [], 23, 1005, null, [['bob', 99970], ['carol', 99930]]],
-    ['p_leo_1', 'leo', 6, 'Partnership with Northwind Gear #ad', null, [], 560, 1004, null,
-      [['maya', 99920], ['bob', 99890], ['dan', 99880]]],
     ['p_maya_2', 'maya', 5, 'Sketchbook page 12.', null, [], 9, 1003, null, [['bob', 99870]]],
-    ['p_maya_1', 'maya', 4, 'New print drop.', null, [], 14, 1002, null, [['alice', 99860], ['leo', 99850]]],
+    ['p_maya_1', 'maya', 4, 'New print drop.', null, [], 14, 1002, null, [['alice', 99860]]],
     ['p_dan_1', 'dan', 7, 'Rainy commute.', null, [], 31, 1001, null, [['carol', 99840]]],
     // Demo post requested in the brief: Alice is the ONLY person who liked it, so her like visibility is easy to see.
-    ['p_bob_3', 'bob', 3, 'Trail snack stop.', null, [], 1, 1009, null, [['alice', 99995]]]
+    ['p_bob_3', 'bob', 6, 'Trail snack stop.', null, [], 1, 1009, null, [['alice', 99995]]]
   ];
 
   var ADJ = ['quiet', 'sunny', 'misty', 'bold', 'lazy', 'brisk', 'cosy', 'dizzy', 'eager', 'fuzzy', 'giddy', 'hazy',

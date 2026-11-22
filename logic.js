@@ -16,24 +16,21 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var COUNT_DISPLAYS = ['exact', 'summary', 'hidden', 'private'];
+  var COUNT_DISPLAYS = ['exact', 'hidden', 'private'];
   var LIST_ACCESS = ['everyone', 'creator'];
 
   // Design switches. All PROPOSED (pending group agreement). Overridable via state.config.
   var DEFAULT_CONFIG = {
     CREATOR_SEES_PRIVATE_LIKERS: false, // D2: creator cannot learn who made a private like
-    PRIVATE_LIKES_COUNT_IN_TOTAL: true, // D3: private likes still count toward the total
-    POPULAR_THRESHOLD: 100              // synthetic threshold for the "Popular post" summary
+    PRIVATE_LIKES_COUNT_IN_TOTAL: true  // D3: private likes still count toward the total
   };
 
-  // The five presentation states of the design sketch, expressed as post settings.
+  // The four presentation states, expressed as post settings.
   var PRESETS = [
     { id: 'public_exact', sketch: 'a', label: 'Show exact like count', status: 'today',
       patch: { likesEnabled: true, countDisplay: 'exact', listAccess: 'everyone' } },
     { id: 'hide_count', sketch: 'b', label: 'Hide like count', status: 'today',
       patch: { likesEnabled: true, countDisplay: 'hidden', listAccess: 'everyone' } },
-    { id: 'summary', sketch: 'c', label: 'Show high-level summary', status: 'proposed display mode',
-      patch: { likesEnabled: true, countDisplay: 'summary', listAccess: 'everyone' } },
     { id: 'creator_only', sketch: 'd', label: 'Like info creator-only', status: 'proposed feature 1',
       patch: { likesEnabled: true, countDisplay: 'private', listAccess: 'creator' } },
     { id: 'likes_off', sketch: 'e', label: 'Turn off likes', status: 'proposed feature 2',
@@ -112,13 +109,8 @@
       if (pub.length === 0 && priv.length > 0) return priv.length === 1 ? 'Liked by an anonymous user' : 'Liked by anonymous users';
       return 'Liked by others';
     }
-    function summaryText() {
-      if (total === 0) return 'Be the first to like this';
-      return total >= cfg.POPULAR_THRESHOLD ? 'Popular post' : 'Liked by some people';
-    }
     var othersSee = {
       exact: 'the exact number (e.g. "' + exactText() + '")',
-      summary: 'a general summary (e.g. "Popular post")',
       hidden: '"Liked by <someone they follow> and others"',
       'private': '"Likes hidden by creator"'
     }[S.countDisplay];
@@ -131,8 +123,6 @@
       if (S.countDisplay !== 'exact') reasons.push('creator_sees_exact_count');
     } else if (S.countDisplay === 'exact') {
       line = { kind: 'exact', text: exactText() };
-    } else if (S.countDisplay === 'summary') {
-      line = { kind: 'summary', text: summaryText() };
     } else if (S.countDisplay === 'hidden') {
       var t = hiddenText();
       line = { kind: namedUserId ? 'known' : (/anonymous/.test(t) ? 'anonymous' : 'others'), text: t };

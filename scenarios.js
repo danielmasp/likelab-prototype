@@ -64,9 +64,9 @@
       title: '3 · Creators: protect likers without losing numbers',
       level: 'Level A · trade-offs (Features 1 and 2)',
       steps: [
-        { title: 'Large creator: show the count, protect the list', viewer: 'dan', rules: 'proposal', route: '#/p/p_leo_1',
-          ops: [{ op: 'settings', user: 'leo', post: 'p_leo_1', patch: { countDisplay: 'exact', listAccess: 'creator' } }],
-          say: 'Leo shows "560 likes" to brands but nobody can scan the list for a particular person. Trade-off: a brand cannot verify the list, only the number.' },
+        { title: 'Popular post: show the count, protect the list', viewer: 'dan', rules: 'proposal', route: '#/p/p_bob_1',
+          ops: [{ op: 'settings', user: 'bob', post: 'p_bob_1', patch: { countDisplay: 'exact', listAccess: 'creator' } }],
+          say: 'Bob keeps "412 likes" visible, but nobody can scan the list for a particular person. Trade-off: a visitor cannot verify the list, only the number.' },
         { title: 'Small creator: turn off likes', viewer: 'maya', rules: 'proposal', route: '#/p/p_maya_2',
           ops: [{ op: 'preset', user: 'maya', post: 'p_maya_2', id: 'likes_off' }],
           say: 'Maya opts out of the like race on this post (Contention 1). She still sees her retained likes privately.' },

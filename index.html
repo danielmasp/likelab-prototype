@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LikeLab - like privacy prototype (synthetic data)</title>
+  <meta name="description" content="Class prototype for 17-200 Ethics and Computing: three changes to a social app's like feature. Synthetic data only. Not affiliated with Instagram or Meta.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="demo-banner">
+    <span><b>LikeLab</b> &middot; 17-200 class prototype &middot; synthetic data &middot; not affiliated with Instagram or Meta</span>
+    <button class="pm-btn" data-action="panel" id="btn-panel" aria-expanded="false" aria-controls="panel">Presenter mode</button>
+  </div>
+  <div id="root"></div>
+  <aside id="panel" class="panel" aria-label="Presenter panel" hidden></aside>
+  <div class="modal-wrap" id="modal" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="logic.js"></script>
+  <script src="data.js"></script>
+  <script src="scenarios.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600"><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ad0f5"/><stop offset="1" stop-color="#e6f4ff"/></linearGradient><rect width="600" height="600" fill="url(#g)"/><path d="M0 420 L170 190 L290 340 L400 230 L600 430 V600 H0Z" fill="#5c7c8a"/><path d="M170 190 L215 255 L170 245 L140 255Z" fill="#fff"/>
+   <path d="M0 500 Q200 430 330 500 T600 480 V600 H0Z" fill="#3c6b4d"/><path d="M250 600 Q300 520 340 470" stroke="#e8d9b5" stroke-width="22" fill="none"/></svg>
